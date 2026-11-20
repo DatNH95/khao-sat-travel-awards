@@ -72,11 +72,13 @@ Theo yêu cầu mới ngày 02.11.2026, "đẩy lên" hoặc "đẩy lên GitHub
 1. Kiểm tra `git status`, gồm cả file untracked; chạy `git fetch origin` và kiểm tra nhánh remote trước khi đồng bộ.
 2. Nếu remote có commit mới, đồng bộ bằng rebase khi an toàn, bảo toàn thay đổi local. Dừng và báo khi có conflict hoặc file bất thường chưa xác định phạm vi; không tự stash/reset/xóa file, chọn phiên bản conflict hoặc force push.
 3. Chỉ khi có yêu cầu đồng bộ handoff: chạy `pnpm build` rồi `pnpm handoff:sync` để cập nhật HTML/CSS theo implementation mới nhất. Push source thông thường bỏ qua bước này và loại `hand-off/` khỏi phạm vi commit.
-4. Kiểm tra source bằng `pnpm typecheck` và `pnpm build`; kiểm tra phần bị ảnh hưởng, keyboard và responsive desktop/mobile. Khi đồng bộ handoff, kiểm tra thêm HTML/CSS, link và ID. Sửa lỗi trong phạm vi trước khi push; báo cáo QA đặt trong `docs/`, không đặt trong `hand-off/`, không commit screenshot/artifact/secret.
+4. Kiểm tra source bằng `pnpm typecheck` và `pnpm build`; kiểm tra phần bị ảnh hưởng, keyboard và responsive desktop/mobile. Khi đồng bộ handoff, kiểm tra thêm HTML/CSS, link và ID. Sửa lỗi trong phạm vi trước khi push; đọc kết quả kiểm tra trên terminal, không tự tạo docs hoặc báo cáo QA/JSON. Không commit screenshot/artifact/secret.
 5. Review phạm vi, chỉ stage source và tài liệu liên quan; chỉ stage bản bàn giao khi được yêu cầu đồng bộ handoff. Tạo commit message ngắn mô tả thay đổi rồi `git push origin main`. Không push khi kiểm tra cần thiết còn lỗi.
 6. Sau khi xác nhận push thành công, báo kết quả ngắn gọn và commit hash. Không tạo hoặc cung cấp link diff gửi Tech trừ khi người dùng yêu cầu lại.
 
 Không cần tạo `CHANGELOG.md` cho quy trình bàn giao này.
+
+Theo yêu cầu 13.11.2026: chỉ bàn giao handoff và sửa công cụ xuất khi cần; không tự tạo docs, báo cáo QA, mục lục hoặc hướng dẫn cách lấy file. Vẫn kiểm tra chất lượng, chỉ báo kết quả ngắn để tối ưu token. Chỉ tạo tài liệu khi người dùng yêu cầu rõ; không tự xóa tài liệu cũ. Áp dụng đồng thời trong skill `ban-giao-quy-tac`.
 
 ### Thư mục `hand-off/`
 

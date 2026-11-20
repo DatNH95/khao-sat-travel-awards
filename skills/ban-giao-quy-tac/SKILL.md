@@ -10,7 +10,7 @@ description: Chuẩn hóa DOM và xuất HTML/CSS bàn giao DEV. Dùng khi khở
 - Đọc AGENTS.md và hợp đồng DOM/template của chính dự án. Yêu cầu người dùng và template đích được ưu tiên. Không sao chép thương hiệu, nghiệp vụ, dữ liệu, hosting hoặc dependency từ dự án tham khảo.
 - Khi khởi tạo giao diện web: đặt hợp đồng DOM/CSS trong AGENTS.md của repo và thiết kế công cụ xuất để bảo toàn hợp đồng. Không tự tạo một bộ handoff trước khi có giao diện hoặc yêu cầu xuất.
 - Khi xuất handoff: đọc implementation hiện tại, liệt kê route và trạng thái quan trọng. Bàn giao đầy đủ màn đầu, bước form, xác nhận, nhánh bỏ qua và lỗi/trống/lịch sử nếu có. Dùng fixture được ghi rõ là minh họa; không đọc dữ liệu người dùng hoặc tạo thêm nghiệp vụ.
-- “Đẩy lên” chỉ push source theo quy ước repo; chỉ đồng bộ handoff khi được yêu cầu rõ. Skill không cấp quyền push/deploy. Không tự gửi link diff, tạo CHANGELOG, trang mục lục hoặc hướng dẫn lấy file khi người dùng không yêu cầu.
+- “Đẩy lên” chỉ push source theo quy ước repo; chỉ đồng bộ handoff khi được yêu cầu rõ. Skill không cấp quyền push/deploy. Chỉ bàn giao HTML/CSS và sửa công cụ xuất khi cần; không tự tạo docs, báo cáo QA/JSON, CHANGELOG, trang mục lục, hướng dẫn lấy file hoặc link diff. Chỉ tạo tài liệu nếu người dùng yêu cầu rõ; không tự xóa tài liệu cũ. Trao đổi ngắn để tối ưu token.
 
 ## Hợp đồng DOM mặc định cho web handoff
 
@@ -33,8 +33,8 @@ description: Chuẩn hóa DOM và xuất HTML/CSS bàn giao DEV. Dùng khi khở
 ## Kiểm tra và kết thúc
 
 - Chạy build/typecheck của repo rồi xuất từ build mới. Kiểm tra DOM bằng parser: header/footer trực tiếp body, wrapper, cây form, landmark, ID duy nhất và reference/anchor xuyên file.
-- Với hợp đồng DOM mặc định và handoff chỉ HTML/CSS, chạy `python scripts/check_dom.py <handoff-folder>` từ thư mục skill; thêm `--report <repo>/docs/handoff-dom-qa.json` để lưu kết quả. Script chỉ dùng thư viện chuẩn, không sửa output. Nếu dự án có hợp đồng khác, điều chỉnh kiểm tra theo hợp đồng đó thay vì ép đổi giao diện.
+- Với hợp đồng DOM mặc định và handoff chỉ HTML/CSS, chạy `python scripts/check_dom.py <handoff-folder>` từ thư mục skill, đọc kết quả trên terminal; không dùng `--report` trừ khi người dùng yêu cầu lưu báo cáo. Script chỉ dùng thư viện chuẩn, không sửa output. Nếu dự án có hợp đồng khác, điều chỉnh kiểm tra theo hợp đồng đó thay vì ép đổi giao diện.
 - Kiểm tra file chỉ đúng định dạng, không framework/runtime/@layer, CSS font/icon được tách và import đúng thứ tự, asset tồn tại, không bí mật hoặc dữ liệu cá nhân.
 - So sánh giao diện source và handoff ở desktop/mobile, focus/bàn phím, overflow và reduced motion khi liên quan. Kiểm tra các nhánh/states xuất ra; nếu chưa chạy browser thì nêu đúng giới hạn, không báo đã kiểm tra trực quan.
-- Giữ báo cáo QA ngắn ở docs ngoài thư mục handoff. Không thêm test chỉ lặp lại wording hoặc code; không đưa screenshot/build/cache vào commit.
+- Vẫn chạy các kiểm tra cần thiết nhưng không ghi thêm tài liệu/báo cáo; chỉ báo kết quả ngắn và lỗi/giới hạn còn ảnh hưởng bàn giao. Không thêm test chỉ lặp lại wording hoặc code; không đưa screenshot/build/cache vào commit.
 - Khi được yêu cầu push: fetch/status, bảo toàn thay đổi local, dừng khi conflict, stage đúng phạm vi, không force push. Xác nhận hash remote sau push; báo ngắn gọn hash và phạm vi/giới hạn quan trọng.
