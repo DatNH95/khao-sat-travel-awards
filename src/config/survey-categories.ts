@@ -139,7 +139,7 @@ export const categoryGroups: readonly CategoryGroup[] = [
       {
         "id": "tourism-ambassador",
         "letter": "N",
-        "title": "Gương mặt truyền thông du lịch của năm",
+        "title": "Gương mặt truyền thông du lịch của năm (Đại sứ)",
         "description": "Vinh danh cá nhân có đóng góp lan tỏa hình ảnh du lịch Việt Nam qua truyền thông và mạng xã hội.",
         "icon": "star",
         "summary": "Gương mặt lan tỏa hình ảnh du lịch Việt Nam."
